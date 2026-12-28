@@ -64,7 +64,7 @@
   "devEngines": {
     "runtime": {
       "name": "node",
-      "version": "24.13.1",
+      "version": "24.24.0",
       "onFail": "download"
     }
   }
