@@ -34,10 +34,10 @@
     "pre-commit": "pnpm check:pre-commit"
   },
   "dependencies": {
-    "@astrojs/mdx": "6.0.3",
+    "@astrojs/mdx": "8.2.1",
     "@astrojs/sitemap": "3.7.8",
     "@sentry/astro": "11.29.0",
-    "astro": "6.4.8"
+    "astro": "7.5.3"
   },
   "packageManager": "pnpm@11.29.1",
   "devDependencies": {
