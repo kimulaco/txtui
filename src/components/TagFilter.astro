@@ -7,20 +7,18 @@ const { tags } = Astro.props;
 ---
 
 <div class="flex flex-wrap gap-2" id="tag-filter">
-  {
-    tags.map((tag) => (
-      <button
-        type="button"
-        class="px-3 py-1 text-sm rounded bg-surface text-text-muted border border-border cursor-pointer transition-colors"
-        data-tag={tag}
-        data-ga-click-event
-        data-ga-click-event-name="ui_filter_tag_click"
-        data-ga-click-event-tag={tag}
-      >
-        {tag}
-      </button>
-    ))
-  }
+  {tags.map((tag) => (
+    <button
+      type="button"
+      class="px-3 py-1 text-sm rounded bg-surface text-text-muted border border-border cursor-pointer transition-colors"
+      data-tag={tag}
+      data-ga-click-event
+      data-ga-click-event-name="ui_filter_tag_click"
+      data-ga-click-event-tag={tag}
+    >
+      {tag}
+    </button>
+  ))}
 </div>
 
 <script>

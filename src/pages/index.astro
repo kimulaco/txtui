@@ -32,36 +32,30 @@ const allTags = [...new Set(uiCollection.flatMap((c) => c.data.tags))].sort();
     </p>
   </section>
 
-  {
-    allTags.length > 0 && (
-      <section class="mb-8">
-        <TagFilter tags={allTags} />
-      </section>
-    )
-  }
+  {allTags.length > 0 && (
+    <section class="mb-8">
+      <TagFilter tags={allTags} />
+    </section>
+  )}
 
   <section
     id="ui-grid"
     class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
   >
-    {
-      uiCollection.map((ui) => (
-        <UICard
-          title={ui.data.title}
-          description={ui.data.description}
-          slug={ui.id}
-          preview={extractPreview(ui.body ?? "", ui.data.previewBlockId)}
-          tags={ui.data.tags}
-        />
-      ))
-    }
+    {uiCollection.map((ui) => (
+      <UICard
+        title={ui.data.title}
+        description={ui.data.description}
+        slug={ui.id}
+        preview={extractPreview(ui.body ?? "", ui.data.previewBlockId)}
+        tags={ui.data.tags}
+      />
+    ))}
   </section>
 
-  {
-    uiCollection.length === 0 && (
-      <p class="text-text-muted">No UI entries yet.</p>
-    )
-  }
+  {uiCollection.length === 0 && (
+    <p class="text-text-muted">No UI entries yet.</p>
+  )}
 </Layout>
 
 <script>
