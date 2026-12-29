@@ -51,7 +51,7 @@
     "knip": "6.59.0",
     "prettier": "3.10.3",
     "prettier-plugin-astro": "1.1.2",
-    "secretlint": "15.4.0",
+    "secretlint": "15.5.0",
     "serve": "14.2.8",
     "simple-git-hooks": "2.14.0",
     "tailwindcss": "4.3.5",
