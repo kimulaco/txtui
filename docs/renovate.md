@@ -6,15 +6,17 @@ This repository uses Renovate for dependency updates.
 
 ## Branching
 
-- Default branch is `main`.
+- Default branch is `develop`.
 - Renovate opens pull requests against `develop`.
-- Production releases continue through `develop -> main`.
+- Production releases continue through `develop -> main`, so automerging into `develop` does not release to production.
 
 ## Merge Policy
 
-- `patch` and `minor` npm updates are automerged after required CI checks pass.
-- `major` npm updates are never automerged and require manual review.
-- GitHub Actions updates are grouped and require manual review (`automerge: false`).
+- npm updates, including `major` updates, are automerged into `develop` after CI checks pass.
+- GitHub Actions updates are grouped and automerged into `develop` after CI checks pass.
+- Lock file maintenance is automerged into `develop` after CI checks pass.
+- CI includes formatting, lint, typecheck, tests with coverage, and a production build (`pnpm build`), so a broken build blocks automerge.
+- Updates whose CI fails stay open for manual handling; fix the incompatibility or wait for upstream support instead of merging them.
 
 ## GitHub Actions Pinning Coexistence
 
