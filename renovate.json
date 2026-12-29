@@ -6,7 +6,8 @@
   "prCreation": "immediate",
   "labels": [],
   "lockFileMaintenance": {
-    "enabled": true
+    "enabled": true,
+    "automerge": true
   },
   "packageRules": [
     {
@@ -15,7 +16,7 @@
       "minimumReleaseAge": "1 day"
     },
     {
-      "description": "Automerge safe npm updates into develop",
+      "description": "Automerge npm patch and minor updates into develop",
       "matchManagers": ["npm"],
       "matchUpdateTypes": ["patch", "minor"],
       "automerge": true,
@@ -23,11 +24,12 @@
       "addLabels": ["renovate:minor"]
     },
     {
-      "description": "Require manual review for npm major updates",
+      "description": "Automerge npm major updates into develop after CI passes",
       "matchManagers": ["npm"],
       "matchUpdateTypes": ["major"],
-      "automerge": false,
-      "addLabels": ["renovate:major"]
+      "automerge": true,
+      "addLabels": ["renovate:major"],
+      "automergeType": "pr"
     },
     {
       "description": "Group Astro ecosystem updates",
@@ -69,22 +71,25 @@
       "groupSlug": "tailwindcss"
     },
     {
-      "description": "Group GitHub Actions non-major updates",
+      "description": "Group and automerge GitHub Actions non-major updates",
       "matchManagers": ["github-actions"],
       "matchUpdateTypes": ["digest", "pin", "patch", "minor"],
       "groupName": "github-actions",
       "groupSlug": "github-actions",
-      "automerge": false,
-      "addLabels": ["github-actions"]
+      "automerge": true,
+      "addLabels": ["github-actions"],
+      "automergeType": "pr"
     },
     {
-      "description": "Require manual review for GitHub Actions major updates",
+      "description": "Group and automerge GitHub Actions major updates after CI passes",
       "matchManagers": ["github-actions"],
       "matchUpdateTypes": ["major"],
       "groupName": "github-actions-major",
       "groupSlug": "github-actions-major",
-      "automerge": false,
-      "addLabels": ["github-actions", "renovate:major"]
+      "automerge": true,
+      "addLabels": ["github-actions", "renovate:major"],
+      "automergeType": "pr"
     }
-  ]
+  ],
+  "automergeStrategy": "squash"
 }

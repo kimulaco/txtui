@@ -68,15 +68,15 @@ The site targets an English-speaking audience: `lang="en"`, and UI text, catalog
 ## Dependency Updates (Renovate)
 
 - Renovate opens dependency update pull requests against `develop`. See `docs/renovate.md` for the full policy.
-- `patch` and `minor` npm updates automerge after required CI checks pass.
-- `major` npm updates and GitHub Actions updates require manual review; do not merge them based on CI alone. Check the breaking changes and the affected code first.
+- npm updates (including `major`), GitHub Actions updates, and lock file maintenance automerge into `develop` after CI checks pass. CI includes a production build, so a broken build blocks automerge.
+- If a Renovate pull request's CI fails, it stays open: fix the incompatibility (for example formatting changes from a formatter update) or leave it until upstream support lands. Do not merge a failing update.
 - GitHub Actions in workflows are pinned to commit SHAs and validated with `aqua` + `pinact` in CI. Keep the pinning intact when editing workflows.
 
 ## Verification
 
 - Run `pnpm check:all` before opening a pull request. Note that `pnpm fmt` only checks formatting; use `pnpm fmt:fix` to apply it.
 - For UI or content changes, also run `pnpm dev` and visually confirm the affected pages, including the live editor copy/reset/pretty behavior for catalog patterns.
-- CI runs the pinact check plus format, lint, typecheck, and tests with coverage. A change is not done until CI passes on the pull request.
+- CI runs the pinact check plus format, lint, typecheck, tests with coverage, and a production build. A change is not done until CI passes on the pull request.
 
 ## Safety
 
