@@ -44,7 +44,7 @@
     "@secretlint/secretlint-rule-preset-recommend": "13.1.0",
     "@tailwindcss/vite": "4.3.5",
     "@typescript-eslint/parser": "8.79.0",
-    "@vitest/coverage-v8": "4.1.12",
+    "@vitest/coverage-v8": "5.1.2",
     "eslint": "10.17.0",
     "eslint-plugin-astro": "3.2.3",
     "happy-dom": "21.0.4",
@@ -58,7 +58,7 @@
     "tsx": "4.23.16",
     "ttf2woff2": "8.0.1",
     "typescript": "6.0.3",
-    "vitest": "4.1.12",
+    "vitest": "5.1.2",
     "wrangler": "4.177.0"
   },
   "devEngines": {
