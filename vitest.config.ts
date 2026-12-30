@@ -10,7 +10,7 @@ export default getViteConfig({
         "**/index.ts",
         "**/*.d.ts",
         "**/*.test.ts",
-        "content.config.ts",
+        "**/content.config.ts",
       ],
     },
   },
