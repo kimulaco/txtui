@@ -37,7 +37,7 @@
     "@astrojs/mdx": "8.2.1",
     "@astrojs/sitemap": "3.7.8",
     "@sentry/astro": "11.30.0",
-    "astro": "7.5.5"
+    "astro": "7.5.8"
   },
   "packageManager": "pnpm@12.31.0",
   "devDependencies": {
